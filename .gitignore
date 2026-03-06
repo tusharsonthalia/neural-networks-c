@@ -1,0 +1,17 @@
+# Data files
+data/*.ubyte
+data/*-ubyte
+
+# Build artifacts
+obj/
+*.o
+neural_network
+
+# OS
+.DS_Store
+.vscode/
+
+# School-specific
+*.pdf
+*.csv
+*.ipynb

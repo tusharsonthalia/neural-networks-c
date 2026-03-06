@@ -1,2 +1,0 @@
-batch_size,learning_rate,epochs,test_accuracy,total_training_time_seconds,total_testing_time_seconds,grind_rate
-100,0.05,20,97.78,15.11,0.05,79366.63

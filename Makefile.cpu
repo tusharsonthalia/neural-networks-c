@@ -1,0 +1,24 @@
+# Makefile.cpu — OpenMP CPU build
+# Usage: make -f Makefile.cpu [run]
+
+include common.mk
+
+CC      = gcc
+CFLAGS  = -Wall -Wextra -O3 -march=native -ffast-math -flto -fopenmp
+LDFLAGS = -lm -fopenmp
+
+OBJ = $(OBJ_DIR)/neural_network.o $(TIMER_OBJ)
+
+all: $(TARGET)
+
+$(TARGET): $(OBJ)
+	$(CC) $(OBJ) -o $@ $(LDFLAGS)
+
+$(OBJ_DIR)/neural_network.o: src/neural_network.c include/neural_network.h include/types.h include/rng.h
+	@mkdir -p $(OBJ_DIR)
+	$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
+
+run: $(TARGET)
+	./$(TARGET)
+
+.PHONY: all run

@@ -1,0 +1,31 @@
+# Makefile.cuda — Single-GPU CUDA + cuBLAS build
+# Usage: make -f Makefile.cuda [run]
+# Targets V100 (sm_70). Change -arch for other GPUs.
+
+include common.mk
+
+CC      = gcc
+NVCC    = nvcc
+CFLAGS  = -Wall -Wextra -O3 -fopenmp
+NVFLAGS = -O3 -arch=sm_70 --use_fast_math -Xcompiler -fopenmp
+LDFLAGS = -lcublas -lm -fopenmp
+
+OBJ = $(OBJ_DIR)/neural_network_cuda.o $(OBJ_DIR)/matrix_kernels.o $(TIMER_OBJ)
+
+all: $(TARGET)
+
+$(TARGET): $(OBJ)
+	$(NVCC) $(OBJ) -o $@ $(LDFLAGS)
+
+$(OBJ_DIR)/neural_network_cuda.o: src/neural_network.cu include/neural_network.h include/matrix_kernels.cuh include/types.h include/rng.h
+	@mkdir -p $(OBJ_DIR)
+	$(NVCC) $(NVFLAGS) $(INCLUDES) -c $< -o $@
+
+$(OBJ_DIR)/matrix_kernels.o: src/matrix_kernels.cu include/matrix_kernels.cuh include/types.h
+	@mkdir -p $(OBJ_DIR)
+	$(NVCC) $(NVFLAGS) $(INCLUDES) -c $< -o $@
+
+run: $(TARGET)
+	./$(TARGET)
+
+.PHONY: all run
